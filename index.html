@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEKLA AI — Батырхан Сеитханов</title>
+<meta name="description" content="TEKLA AI. Резюме и портфолио Батырхана Сеитханова: ИИ-агенты, автоматизация, продукт. Курсы по ИИ-агентам.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0a18; --bg2:#151026; --card:#1a1430; --line:#2e2550;
+  --text:#ece8f7; --muted:#a39cbf; --violet:#a26bff; --violet2:#c9a7ff; --gold:#f2b36b;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Unbounded,Manrope,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--violet2);font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.eyebrow:before{content:"";width:28px;height:2px;background:var(--violet)}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:12px 14px 12px 26px;border:1.5px solid var(--violet2);border-radius:99px;font-weight:600;transition:.3s}
+.btn i{width:36px;height:36px;border-radius:50%;background:var(--violet);display:grid;place-items:center;font-style:normal;transition:.3s}
+.btn:hover{background:rgba(162,107,255,.15)}
+.btn:hover i{transform:translateX(4px)}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+nav.solid{background:rgba(13,10,24,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px}
+.logo b{color:var(--violet)}
+nav ul{display:flex;gap:36px;list-style:none;font-size:15px;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+nav .btn{padding:6px 6px 6px 18px;font-size:14px}
+nav .btn i{width:28px;height:28px}
+
+/* HERO: night steppe */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;
+  background:radial-gradient(120% 80% at 70% 100%,#4a2a78 0%,#241640 38%,#0d0a18 75%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.moon{position:absolute;right:39%;top:57%;width:86px;height:86px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff4e0,#f2c88f 60%,#d99a5b);box-shadow:0 0 90px 20px rgba(242,179,107,.25)}
+.land{position:absolute;inset:auto 0 0;width:100%;height:46%;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:12vh}
+.hero h1{font-size:clamp(44px,7.2vw,96px);margin:22px 0 22px;max-width:11ch}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--violet),var(--violet2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:20px;color:#d6cfee;max-width:30ch;margin-bottom:36px}
+/* constellation portrait over the land, fading into the ground */
+#me{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+.hint{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+
+/* STATS */
+.stats{position:relative;z-index:3;margin-top:-56px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(26,20,48,.75);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r)}
+.stat{padding:26px 28px;border-left:1px solid var(--line)}
+.stat:first-child{border:0}
+.stat b{display:block;font:700 24px Unbounded,Manrope,sans-serif;color:var(--text)}
+.stat span{color:var(--muted);font-size:14px}
+
+section{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.head h2{font-size:clamp(32px,4.4vw,56px);margin-top:16px}
+.head p{color:var(--muted);max-width:38ch}
+
+/* ORCHESTRA — signature interactive block */
+.orch{background:var(--bg2);border-block:1px solid var(--line)}
+.facts{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap;max-width:520px}
+.facts div b{display:block;font:700 30px/1.1 Unbounded,Manrope,sans-serif;color:var(--gold)}
+.facts div span{font-size:13px;color:var(--muted)}
+.facts small{flex-basis:100%;font-size:11px;color:var(--muted);opacity:.7}
+.board{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.picks{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px}
+.picks span{font-size:13px;color:var(--muted);margin-right:4px}
+.picks button{font:600 14px Manrope,system-ui,sans-serif;color:var(--text);background:#130e25;border:1px solid var(--line);border-radius:99px;padding:10px 16px;cursor:pointer;transition:.2s}
+.picks button:hover{border-color:var(--violet)}
+.picks button.sel{background:var(--violet);border-color:var(--violet);color:#fff}
+.picks button:disabled{cursor:wait}
+.pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pipe:before{content:"";position:absolute;left:12%;right:12%;top:52px;height:2px;background:repeating-linear-gradient(90deg,#3a2a63 0 6px,transparent 6px 12px)}
+.pkt{position:absolute;top:47px;left:12%;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px 4px rgba(242,179,107,.6);opacity:0;transition:left .6s ease-in-out,opacity .3s;z-index:2}
+.agent{position:relative;text-align:center;padding:16px 8px 14px;border:1px solid var(--line);border-radius:16px;background:#130e25;transition:.35s;--c:#c9a7ff}
+.agent canvas{width:64px;height:64px;image-rendering:pixelated;image-rendering:crisp-edges;display:block;margin:0 auto 8px;filter:grayscale(.85) brightness(.7);transition:.35s}
+.agent b{display:block;font-size:14px}
+.agent .bar2{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin:10px 8px 0;overflow:hidden}
+.agent .bar2 i{display:block;height:100%;width:0;background:var(--c);border-radius:4px}
+.agent .out{display:block;min-height:34px;margin-top:8px;font-size:12.5px;line-height:1.35;color:var(--c);opacity:0;transform:translateY(4px);transition:.3s}
+.agent.on{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent),0 10px 40px color-mix(in srgb,var(--c) 25%,transparent);transform:translateY(-4px)}
+.agent.on canvas,.agent.done canvas{filter:drop-shadow(0 0 10px var(--c))}
+.agent.on canvas{animation:hover 1s ease-in-out infinite}
+.agent.on .bar2 i{width:100%;transition:width 1.1s linear}
+.agent.done .bar2 i{width:100%}
+.agent.done .out{opacity:1;transform:none}
+.result{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;padding:20px 22px;border-radius:16px;background:linear-gradient(120deg,rgba(162,107,255,.18),rgba(242,179,107,.12));border:1px solid rgba(201,167,255,.3)}
+.result b{display:block;font:700 22px/1.2 Unbounded,Manrope,sans-serif}
+.result small{color:var(--muted);font-size:12px}
+.result .cta{display:flex;gap:10px;flex-wrap:wrap}
+.result[hidden]{display:none}
+@media (max-width:900px){.pipe{grid-template-columns:1fr 1fr}.pipe:before,.pkt{display:none}.facts div b{font-size:24px}}
+
+/* PROJECTS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .2s,border-color .3s;min-height:340px;display:flex;flex-direction:column}
+.card:hover{border-color:var(--violet)}
+.card .pic{height:200px;overflow:hidden;background:#221a3d}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .pic img{transform:scale(1.06)}
+.card .art{height:200px;display:grid;place-items:center;font-size:64px;background:radial-gradient(circle at 50% 120%,#5b34a3,#1d1536 70%)}
+.card .body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column}
+.tag{font-size:12px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.card h3{font-size:20px;margin:8px 0}
+.card p{color:var(--muted);font-size:15px}
+
+/* PATH + CERTS */
+.path{position:relative}
+.timeline{position:relative;padding-left:46px}
+.timeline:before{content:"";position:absolute;left:14px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--violet),transparent)}
+.ev{position:relative;display:grid;grid-template-columns:140px 1fr 260px;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.ev:before{content:"";position:absolute;left:-40px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--violet)}
+.ev .yr{font:700 22px Unbounded,Manrope,sans-serif;color:var(--violet2)}
+.ev h3{font-size:20px;margin-bottom:6px}
+.ev p{color:var(--muted);font-size:15px}
+.cert{border-radius:12px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line);transform:rotate(-2deg);transition:.3s;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.cert:hover{transform:rotate(0) scale(1.04)}
+.box{position:fixed;inset:0;z-index:99;background:rgba(5,3,12,.9);display:none;place-items:center;padding:4vw;cursor:zoom-out}
+.box.open{display:grid}
+.box img{max-height:90vh;border-radius:12px}
+
+/* ABOUT */
+.about .wrap{display:grid;grid-template-columns:420px 1fr;gap:70px;align-items:center}
+.photo{position:relative;border-radius:200px 200px var(--r) var(--r);overflow:hidden;border:1px solid var(--line)}
+.photo img{aspect-ratio:4/5;object-fit:cover;filter:saturate(.9)}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(74,42,120,.6))}
+.about h2{font-size:clamp(32px,4vw,52px);margin:16px 0 22px}
+.about h2 em{font-style:normal;color:var(--violet)}
+.about p{color:#cfc8e6;margin-bottom:16px;max-width:56ch}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.skills span{padding:8px 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--violet2)}
+
+/* COURSE + CTA */
+.course{border-radius:28px;padding:64px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#2a1852,#5b2fa3 60%,#a26bff);}
+.course:after{content:"";position:absolute;right:-60px;top:-60px;width:340px;height:340px;opacity:.18;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='4'%3E%3Cpath d='M50 6 94 50 50 94 6 50Z'/%3E%3Cpath d='M50 26 74 50 50 74 26 50Z'/%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3C/svg%3E") center/contain no-repeat;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.course h2{font-size:clamp(28px,3.6vw,46px);max-width:18ch;margin:14px 0 18px}
+.course p{max-width:48ch;color:#eee6ff;margin-bottom:30px}
+.course .eyebrow{color:#fff}.course .eyebrow:before{background:#fff}
+.course .btn{border-color:#fff}.course .btn i{background:#fff;color:#5b2fa3}
+footer{padding:60px 0 40px;border-top:1px solid var(--line);margin-top:120px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--violet2)}
+footer small{color:var(--muted)}
+
+/* STORY: pixel journey on scroll */
+.story{height:900vh;position:relative;padding:0}
+.story-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.cap{position:relative;padding:96px 0 18px;min-height:250px}
+.cap .wrap{transition:opacity .35s,transform .35s}
+.cap.swap .wrap{opacity:0;transform:translateY(10px)}
+.cap .lbl{font:600 12px/1 ui-monospace,Consolas,monospace;color:var(--gold);letter-spacing:.15em;text-transform:uppercase}
+.cap h2{font-size:clamp(26px,4vw,44px);margin:12px 0 10px}
+.cap p{color:#cfc8e6;max-width:52ch;font-size:16px}
+.levels{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.levels li{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);transition:.3s}
+.levels li.done{border-color:#4b3a7d;color:var(--violet2)}
+.levels li.now{background:var(--violet);border-color:var(--violet);color:#fff}
+.cap .btn{margin-top:16px}
+.scene{position:relative;flex:1;min-height:42vh}
+#pix{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.bar{position:absolute;left:5%;right:5%;bottom:22px;height:4px;background:rgba(255,255,255,.12);border-radius:4px}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--violet),var(--gold));border-radius:4px;width:0}
+.bar b{position:absolute;top:-4px;width:12px;height:12px;margin-left:-6px;background:var(--bg);border:2px solid #4b3a7d;transform:rotate(45deg)}
+.bar b.on{border-color:var(--gold);background:var(--gold)}
+.skip{position:absolute;right:5%;top:14px;font-size:12px;color:var(--muted);z-index:2}
+.tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tags>div{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;transition:opacity .2s}
+.pop{font:700 13px/1.25 Manrope,system-ui,sans-serif;color:#fff6d5;padding:7px 11px;border-radius:10px;background:rgba(20,14,38,.88);border:1px solid rgba(242,201,76,.55);box-shadow:0 8px 24px rgba(0,0,0,.35);text-align:center}
+.pop small{display:block;font-weight:500;font-size:11.5px;color:#cfc8e6}
+.ag{font:700 11.5px/1 Manrope,system-ui,sans-serif;color:var(--c);padding:5px 9px;border-radius:99px;background:rgba(20,14,38,.85);border:1px solid var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.shelf{position:absolute;left:5%;top:12px;right:30%;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.shelf span{font:600 11px/1 ui-monospace,Consolas,monospace;padding:5px 8px;border-radius:6px;background:rgba(242,201,76,.12);border:1px solid rgba(242,201,76,.4);color:var(--gold);opacity:0;transform:translateY(-6px);transition:.35s}
+.shelf span.on{opacity:1;transform:none}
+
+/* hero buttons */
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{border-color:var(--line);background:rgba(13,10,24,.35)}
+.btn.ghost i{background:transparent;border:1.5px solid var(--violet2)}
+
+/* CV / resume */
+.cv .wrap{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start}
+.cv-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.cv-card .photo{margin-bottom:20px;border-radius:140px 140px var(--r) var(--r)}
+.cv-card h3{font-size:24px;margin-bottom:4px}
+.cv-card .role{color:var(--violet2);font-size:15px;margin-bottom:16px}
+.cv-card p{color:var(--muted);font-size:15px;margin-bottom:18px}
+.cv-card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin-bottom:22px}
+.cv-card dt{color:var(--muted)}
+.cv-card dd a{color:var(--violet2)}
+.cv-card .btn{width:100%;justify-content:space-between;margin-top:8px}
+.cv-main h2{font-size:clamp(32px,4.4vw,56px);margin:16px 0 26px}
+.cv-block{margin-bottom:34px}
+.cv-block h4{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.job{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.job .when{color:var(--muted);font-size:14px}
+.job h5{font:700 18px/1.3 Unbounded,Manrope,sans-serif;margin-bottom:4px}
+.job .org{color:var(--violet2);font-size:14px;margin-bottom:6px}
+.job p,.job li{color:#cfc8e6;font-size:15px}
+.job ul{padding-left:18px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--violet2)}
+.todo{font-size:12px;color:var(--gold);opacity:.8}
+
+/* GUIDE: tiny star-made agent that walks the bottom edge and points at key things (scripted, no model) */
+#gfx{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+.g-hl{animation:ghl 2.8s ease-out}
+@keyframes ghl{0%{outline:2px solid rgba(201,167,255,0);outline-offset:14px}
+  18%,62%{outline:2px solid rgba(201,167,255,.85);outline-offset:6px;filter:drop-shadow(0 0 18px rgba(162,107,255,.45))}
+  100%{outline:2px solid rgba(201,167,255,0);outline-offset:6px}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  nav .btn{display:none}
+  .hint{display:none}
+  .cap{padding-top:88px}
+  .cap p{font-size:15px}
+  .ag{font-size:10.5px;padding:4px 7px}.pop{font-size:12px}
+  .stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}
+  .stage,.about .wrap,.grid,.cv .wrap{grid-template-columns:1fr}
+  .cv-card .photo{max-width:300px}
+  .job{grid-template-columns:1fr;gap:4px}
+  .cta .btn{font-size:15px}
+  .agents{grid-template-columns:1fr 1fr}
+  .ev{grid-template-columns:1fr}
+  .head{flex-direction:column;align-items:start}
+  .course{padding:40px 28px}
+  .moon{width:52px;height:52px;right:auto;left:12%;top:auto;bottom:230px}
+  .hero{height:auto;min-height:100svh}
+  .hero .wrap{height:auto;justify-content:flex-start;padding-top:104px;padding-bottom:46vh}
+  .hero h1{font-size:40px;margin:14px 0 12px}
+  .hero p{font-size:17px;margin-bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">
+    <svg width="36" height="36" viewBox="0 0 100 100" fill="none" stroke="#a26bff" stroke-width="7"><path d="M50 6 94 50 50 94 6 50Z"/><path d="M50 28 72 50 50 72 28 50Z"/><circle cx="50" cy="50" r="6" fill="#a26bff"/></svg>
+    <span>TEKLA<b> AI</b></span>
+  </a>
+  <ul><li><a href="#cv">Резюме</a></li><li><a href="#story">История</a></li><li><a href="#agents">ИИ-агенты</a></li><li><a href="#projects">Проекты</a></li><li><a href="#contact">Курс</a></li></ul>
+  <a class="btn" href="#contact">Обсудить проект <i>→</i></a>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <canvas id="sky"></canvas>
+  <div class="moon"></div>
+  <svg class="land" viewBox="0 0 1440 400" preserveAspectRatio="none">
+    <path d="M0 250 L120 170 L210 220 L330 120 L430 200 L520 150 L640 230 L760 140 L880 210 L1000 110 L1120 190 L1240 130 L1360 200 L1440 160 V400 H0Z" fill="#2a1a48" opacity=".8"/>
+    <path d="M0 300 C240 260 420 290 720 280 S1200 250 1440 280 V400 H0Z" fill="#1a1030"/>
+    <g fill="#120b22">
+      <path d="M180 300 q40-46 80 0 v28 h-80z"/><path d="M290 310 q28-32 56 0 v20 h-56z"/>
+      <path d="M1080 296 q46-52 92 0 v32 h-92z"/><path d="M1200 308 q30-34 60 0 v22 h-60z"/>
+    </g>
+    <path d="M0 340 C300 320 600 345 900 335 S1300 320 1440 330 V400 H0Z" fill="#0d0a18"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">TEKLA AI · резюме основателя</div>
+    <h1>Батырхан <em>Сеитханов</em></h1>
+    <p>CEO TEKLA AI · трекер стартапов Astana Hub · выпускник Назарбаев Университета.</p>
+    <div class="cta"><a class="btn" href="#cv">Смотреть резюме <i>↓</i></a><a class="btn ghost" href="#contact">Курс по ИИ-агентам <i>→</i></a></div>
+  </div>
+  <canvas id="me" aria-label="Портрет Батырхана из звёзд" role="img"></canvas>
+  <div class="hint">Проведите мышью по небу: звёзды соединяются, как агенты</div>
+</header>
+
+<div class="stats"><div class="wrap">
+  <div class="stat"><b data-n="500" data-s="+">0</b><span>трекшн-митингов со стартапами</span></div>
+  <div class="stat"><b data-n="90" data-s="%">0</b><span>операционки автоматизировал в своём бизнесе</span></div>
+  <div class="stat"><b data-n="3">0</b><span>призовых места на конкурсах и хакатонах</span></div>
+  <div class="stat"><b>Stanford</b><span>ментор TreeHacks, 2021</span></div>
+</div></div>
+
+<!-- CV: short resume, from Batyrkhan Seitkhanov CV.pdf -->
+<section class="cv" id="cv"><div class="wrap">
+  <aside class="cv-card rv">
+    <div class="photo"><img src="assets/me.jpg" alt="Батырхан Сеитханов" loading="lazy"></div>
+    <h3>Батырхан Сеитханов</h3>
+    <div class="role">CEO TEKLA AI · трекер стартапов</div>
+    <dl>
+      <dt>Город</dt><dd>Алматы</dd>
+      <dt>Почта</dt><dd><a href="mailto:batyrkhan.seitkhanov@gmail.com">batyrkhan.seitkhanov@gmail.com</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/batyrkhan-s-238894b8/" target="_blank" rel="noopener">batyrkhan-s</a></dd>
+    </dl>
+    <a class="btn" href="mailto:batyrkhan.seitkhanov@gmail.com?subject=Сотрудничество">Нанять меня <i>→</i></a>
+    <a class="btn ghost" href="#contact">Курс по ИИ-агентам <i>→</i></a>
+  </aside>
+  <div class="cv-main">
+    <div class="eyebrow rv">Резюме</div>
+    <h2 class="rv">Коротко</h2>
+
+    <div class="cv-block rv">
+      <h4>Опыт</h4>
+      <div class="job"><div class="when">2024 — сейчас</div><div><h5>CEO</h5><div class="org">TEKLA AI · ИИ-агенты для бизнеса</div></div></div>
+      <div class="job"><div class="when">2020 — сейчас</div><div><h5>Основатель</h5><div class="org">taraz-okna · 90% операционки на автомате</div></div></div>
+      <div class="job"><div class="when">2020 — 2022</div><div><h5>Трекер</h5><div class="org">Astana Hub · 500+ трекшн-митингов</div></div></div>
+    </div>
+
+    <div class="cv-block rv">
+      <h4>Образование</h4>
+      <div class="job"><div class="when">2019</div><div><h5>Назарбаев Университет</h5><div class="org">бакалавр экономики</div></div></div>
+      <div class="job"><div class="when">2020</div><div><h5>Product University · Школа трекеров Astana Hub</h5><div class="org">продакт-менеджмент, сертификация трекеров</div></div></div>
+    </div>
+
+    <div class="cv-block rv">
+      <h4>Достижения</h4>
+      <div class="chips"><span>🎓 Ментор TreeHacks · Stanford 2021</span><span>🥈 Astana Innovations Challenge 2020</span><span>🥈 KZ Talents by SeedStars 2020</span><span>🏆 YICGG 2019 · Джакарта</span></div>
+    </div>
+
+    <div class="cv-block rv">
+      <h4>Навыки</h4>
+      <div class="chips"><span>ИИ-агенты и LLM</span><span>Чат-боты</span><span>Zero-code</span><span>Юнит-экономика</span><span>CustDev</span><span>HADI-циклы</span><span>Google и Facebook Ads</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- STORY: from a little pixel Batyrkhan to the unicorn -->
+<section class="story" id="story">
+  <div class="story-stage">
+    <div class="cap" id="cap"><div class="wrap">
+      <div class="lbl" id="capL"></div>
+      <h2 id="capT"></h2>
+      <p id="capP"></p>
+      <ul class="levels" id="capLv" hidden></ul>
+      <a class="btn" id="capB" href="#contact" hidden>Хочу на курс <i>→</i></a>
+    </div></div>
+    <div class="scene">
+      <canvas id="pix"></canvas>
+      <div class="tags" id="tags" aria-hidden="true"></div>
+      <div class="shelf" id="shelf" aria-label="Собранные дипломы"></div>
+      <a class="skip" href="#agents">пропустить ↓</a>
+      <div class="bar" id="bar"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORCHESTRA -->
+<section class="orch" id="agents"><div class="wrap">
+  <div class="head rv">
+    <div><div class="eyebrow">Демо · ИИ-агенты</div><h2>Выберите задачу</h2></div>
+    <div class="facts">
+      <div><b>60–70%</b><span>рабочего времени можно автоматизировать</span></div>
+      <div><b>$4.4 трлн</b><span>в год может дать экономике генеративный ИИ</span></div>
+      <small>McKinsey, «The economic potential of generative AI», 2023</small>
+    </div>
+  </div>
+  <div class="board rv">
+    <div class="picks" id="picks"><span>Задача:</span>
+      <button data-t="ads">📣 Запустить рекламу</button>
+      <button data-t="support">💬 Отвечать клиентам</button>
+      <button data-t="report">📊 Отчёт за неделю</button>
+    </div>
+    <div class="pipe" id="pipe">
+      <i class="pkt" id="pkt"></i>
+      <div class="agent" style="--c:#7ad7ff"><canvas width="7" height="9"></canvas><b>ИИ-аналитик</b><div class="bar2"><i></i></div><span class="out"></span></div>
+      <div class="agent" style="--c:#6fd08c"><canvas width="7" height="9"></canvas><b>ИИ-копирайтер</b><div class="bar2"><i></i></div><span class="out"></span></div>
+      <div class="agent" style="--c:#ff7ac6"><canvas width="7" height="9"></canvas><b>ИИ-дизайнер</b><div class="bar2"><i></i></div><span class="out"></span></div>
+      <div class="agent" style="--c:#c9a7ff"><canvas width="7" height="9"></canvas><b>ИИ-программист</b><div class="bar2"><i></i></div><span class="out"></span></div>
+    </div>
+    <div class="result" id="res" hidden>
+      <div><b id="resT"></b><small>пример работы, демо-симуляция</small></div>
+      <div class="cta">
+        <a class="btn" href="mailto:batyrkhan.seitkhanov@gmail.com?subject=Внедрить%20ИИ-агентов">Внедрить в мой бизнес <i>→</i></a>
+        <a class="btn ghost" href="#contact">Научиться самому <i>→</i></a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- PROJECTS -->
+<section id="projects"><div class="wrap">
+  <div class="head rv">
+    <div><div class="eyebrow">Проекты</div><h2>Инновации в деле</h2></div>
+    <p>Бизнесы и продукты, которые я запускал.</p>
+  </div>
+  <div class="grid">
+    <article class="card rv"><div class="art">🪟</div><div class="body"><span class="tag">Основатель · 2020</span><h3>taraz-okna</h3><p>Пластиковые окна. Отдел продаж, реклама и 90% операционки на автоматизации.</p></div></article>
+    <article class="card rv"><div class="pic"><img src="assets/larns.jpg" alt="Обложка платформы Larns" loading="lazy"></div><div class="body"><span class="tag">EdTech · основатель</span><h3>Larns</h3><p>P2P-платформа обучения: реальные кейсы, обмен опытом и геймификация для детей и взрослых.</p></div></article>
+    <article class="card rv"><div class="art">💥</div><div class="body"><span class="tag">Офлайн</span><h3>Rage Room</h3><p>Комната, где можно разбить посуду и снять стресс. Офлайн-бизнес с онлайн-воронкой.</p></div></article>
+  </div>
+</div></section>
+
+<!-- PATH + CERTS -->
+<section class="path" id="path"><div class="wrap">
+  <div class="head rv">
+    <div><div class="eyebrow">Путь</div><h2>Дипломы и сертификаты</h2></div>
+    <p>Нажмите на документ, чтобы открыть его.</p>
+  </div>
+  <div class="timeline">
+    <div class="ev rv"><div class="yr">2019</div><div><h3>Назарбаев Университет</h3><p>Бакалавр экономики.</p></div><img class="cert" src="assets/diploma-nu.jpg" alt="Диплом Назарбаев Университета" loading="lazy"></div>
+    <div class="ev rv"><div class="yr">2020</div><div><h3>Школа трекеров Astana Hub</h3><p>Lean startup, HADI-циклы, ценностное предложение, продуктовая стратегия.</p></div><img class="cert" src="assets/cert-astana.jpg" alt="Сертификат Astana Hub" loading="lazy"></div>
+    <div class="ev rv"><div class="yr">2020</div><div><h3>Product University</h3><p>Юнит-экономика, когортный анализ, LTV, Retention, Product/Market Fit, A/B-тесты, CustDev.</p></div><img class="cert" src="assets/cert-pu.jpg" alt="Сертификат Product University" loading="lazy"></div>
+    <div class="ev rv"><div class="yr">2020–22</div><div><h3>Трекер Astana Hub</h3><p>500+ трекшн-митингов со стартапами.</p></div><div></div></div>
+    <div class="ev rv"><div class="yr">2024</div><div><h3>TEKLA AI</h3><p>ИИ-агенты для бизнеса и собственный курс.</p></div><div></div></div>
+  </div>
+</div></section>
+
+<!-- COURSE -->
+<div class="wrap" id="contact">
+  <div class="course rv">
+    <div class="eyebrow">TEKLA AI · скоро курс</div>
+    <h2>Соберите свою команду ИИ-агентов</h2>
+    <p>Курс об агентах и автоматизации для предпринимателей: без воды и «магии», только системы, которые экономят время и деньги.</p>
+    <a class="btn" href="mailto:batyrkhan.seitkhanov@gmail.com?subject=Курс%20по%20ИИ-агентам">Хочу в список ожидания <i>→</i></a>
+    <a class="btn ghost" href="mailto:batyrkhan.seitkhanov@gmail.com?subject=Внедрить%20ИИ-агентов">Или внедрю агентов вам <i>→</i></a>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top">TEKLA<b style="color:var(--violet)">&nbsp;AI</b></a>
+  <div><a href="mailto:batyrkhan.seitkhanov@gmail.com">batyrkhan.seitkhanov@gmail.com</a><br><small>Алматы, Казахстан</small></div>
+  <small>© 2026 Батырхан Сеитханов</small>
+</div></footer>
+
+<div class="box" id="box"><img alt=""></div>
+
+<canvas id="gfx" aria-hidden="true"></canvas>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav background on scroll */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+
+/* reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+}), {threshold:.15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+document.querySelectorAll('[data-n]').forEach(el => {
+  const n = +el.dataset.n, s = el.dataset.s || '';
+  if (reduce) { el.textContent = n + s; return; }
+  let k = 0; const t = setInterval(() => { k++; el.textContent = Math.round(n * k / 30) + s; if (k >= 30) clearInterval(t); }, 35);
+});
+
+/* HERO sky: stars that link into an "agent network" near the cursor */
+const cv = document.getElementById('sky'), cx = cv.getContext('2d');
+let W, H, stars = [], mouse = {x:-999, y:-999};
+function size() {
+  const d = Math.min(devicePixelRatio, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  const n = Math.min(160, Math.round(W * H / 9000));
+  stars = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H*.7, r:Math.random()*1.4+.3, p:Math.random()*6, v:(Math.random()-.5)*.08}));
+}
+function draw(t) {
+  cx.clearRect(0, 0, W, H);
+  const near = [];
+  for (const s of stars) {
+    s.x += s.v; if (s.x < 0) s.x = W; if (s.x > W) s.x = 0;
+    const a = .45 + .55 * Math.sin(t / 900 + s.p);
+    const d = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+    if (d < 170) near.push(s);
+    cx.fillStyle = d < 170 ? `rgba(201,167,255,${.6 + a * .4})` : `rgba(255,255,255,${a * .8})`;
+    cx.beginPath(); cx.arc(s.x, s.y, d < 170 ? s.r + 1 : s.r, 0, 7); cx.fill();
+  }
+  cx.lineWidth = .8;
+  for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++) {
+    const d = Math.hypot(near[i].x - near[j].x, near[i].y - near[j].y);
+    if (d < 110) { cx.strokeStyle = `rgba(162,107,255,${1 - d / 110})`; cx.beginPath(); cx.moveTo(near[i].x, near[i].y); cx.lineTo(near[j].x, near[j].y); cx.stroke(); }
+  }
+  if (!reduce) requestAnimationFrame(draw);
+}
+size(); addEventListener('resize', size);
+cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse = {x:e.clientX - r.left, y:e.clientY - r.top}; });
+cv.parentElement.addEventListener('pointerleave', () => mouse = {x:-999, y:-999});
+requestAnimationFrame(draw);
+
+/* CONSTELLATION PORTRAIT: ~1500 stars drift slowly from the sky into a halftone of Batyrkhan.
+   Data: 40x50 grid from the suit photo (assets/me.jpg), figure only ('.' = empty). Digit = neutral brightness 0-9,
+   letter a-j = warm (skin) brightness 0-9. Precomputed, so nothing reads pixels at runtime. */
+(() => {
+  const cv = document.getElementById('me'), g = cv.getContext('2d'), hero = cv.parentElement;
+  const ROWS = '........................................|........................................|........................................|........................................|........................................|..................1112..................|................10000112................|...............11110011103..............|..............1111110011113.............|.............11111110011112.............|.............100111111111113............|............001cdddddddd2111............|............01effffeeffff311............|...........213fgggffffffgf21............|...........21ef433dfe3333g31............|...........31fec33ceec33df41............|...........41fec33dgfc33df43............|...........f33gfeefggfeegg3fe...........|...........fe3333gg3hggg3hgee...........|...........eeggggffgggfggggfe...........|...........fffffgfeddefgfffgg...........|............feeffffeegggfffg............|.............3fffeeeeefgff33............|..............ffeddddddfff3.............|..............ffeffddfffff3.............|..............4fffgffgffff34............|..............4effgffgffef..............|...............eee4334eeff..............|...............ffe333deffg..............|...............fffeddeffff.3............|...............ffffeeefff..2............|.............3..fffeeefef.43............|...........42387effeeeee8823332.........|........332222896efeeef896233322333.....|......322222227774eee5999423222233333...|...322222122226565ee5679932222322333333.|633222222223225666d576579322222222223333|3232222222222247687876677222222222223332|2222222222222238889888775222222222222322|2222222222222238988888885222222222222222|2222222222222228989999895222222222222222|2222222222222227889999884222222222222221|2122222222222227889999873222222222222221|2112222222222226889999872222222222222211|2112222222222216889999862222212222221111|1112222222222225889899852222212222221111|1111222222222224888888842222222222221211|1111112222222223888888742222122222221111|2211122222222222799888732222122222221111|2211112222222221599988732221111111111101'.split('|'), GW = 40, GH = 50;
+  const ASSEMBLE = 11000;                                   // ms until the last star lands
+  const cells = [];
+  ROWS.forEach((row, y) => [...row].forEach((c, x) => {
+    if (c === '.') return;
+    const warm = c >= 'a', l = Math.max(0, Math.min(1, ((warm ? c.charCodeAt(0) - 97 : +c) / 9 - .1) / .6));   // levels: lift the face
+    cells.push({x, y, l, warm, sx: Math.random(), sy: Math.random() * .55, d: Math.random() * 5200 + (GH - y) * 40, tw: Math.random() * 6.3});
+  }));
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const WARM0 = [242, 179, 107], WARM1 = [255, 236, 205], COOL0 = [110, 80, 200], COOL1 = [243, 236, 255];
+  cells.forEach(c => { const t = Math.pow(c.l, .8); c.col = c.warm ? mix(WARM0, WARM1, t) : mix(COOL0, COOL1, t); });
+  let W, H, cs, ox, oy, visible = true, t0 = performance.now(), mobile;
+  function fit() {
+    const d = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    mobile = W < 900;
+    if (mobile) { cs = Math.min(W * .92 / GW, H * .5 / GH); ox = W - GW * cs; oy = H - GH * cs - 40; }
+    else {
+      cs = Math.min(H * .8 / GH, W * .42 / GW); ox = W - GW * cs - W * .05;
+      // top of the head (grid row 5) sits level with the eyebrow above the name
+      const eb = hero.querySelector('.eyebrow'), top = eb.offsetTop + eb.offsetParent.offsetTop;   // layout position, ignores entrance animations
+      oy = Math.max(70, Math.min(H - GH * cs, top - 5 * cs));
+    }
+  }
+  // the guide borrows these stars to build itself
+  window.meStars = () => { const r = cv.getBoundingClientRect(); return cells.map(c => ({x: r.left + ox + (c.x + .5) * cs, y: r.top + oy + (c.y + .5) * cs, col: c.col, l: c.l})); };
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  function draw(now) {
+    const t = reduce ? 1e9 : now - t0;
+    g.clearRect(0, 0, W, H);
+    for (const c of cells) {
+      const k = Math.max(0, Math.min(1, (t - c.d) / (ASSEMBLE - 5200)));
+      const e = ease(k), tx = ox + (c.x + .5) * cs, ty = oy + (c.y + .5) * cs;
+      const x = c.sx * W + (tx - c.sx * W) * e, y = c.sy * H + (ty - c.sy * H) * e;
+      const tw = .85 + .15 * Math.sin(now / 700 + c.tw);
+      const rFinal = cs * .5 * (.16 + .84 * Math.pow(c.l, .9)) * tw, r = .7 + (rFinal - .7) * e;
+      const col = mix([255, 255, 255], c.col, e);
+      g.globalAlpha = (k === 0 ? .35 + .4 * Math.abs(Math.sin(now / 500 + c.tw)) : .55 + .4 * e) * (mobile ? .75 : 1);
+      g.fillStyle = `rgb(${col})`;
+      g.beginPath(); g.arc(x, y, Math.max(.5, r), 0, 6.283); g.fill();
+    }
+    g.globalAlpha = 1;
+    if (visible && !reduce) requestAnimationFrame(draw);
+  }
+  fit(); addEventListener('resize', fit); document.fonts && document.fonts.ready.then(fit);
+  new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) requestAnimationFrame(draw); }).observe(hero);
+  requestAnimationFrame(draw);
+})();
+
+/* STORY: scroll-driven pixel journey. Scene is drawn at 90px tall and scaled up, so it stays crisp and cheap.
+   Labels (diplomas, agent roles) are HTML on top of the canvas, so they stay sharp. */
+(() => {
+  const sec = document.getElementById('story'), pc = document.getElementById('pix'), g = pc.getContext('2d');
+  const H = 90, GROUND = 74, WORLD = 1260, END = 1160;
+  let W = 160;
+
+  // Sprites: one char = one pixel; '.' is transparent.
+  const PAL = {k:'#1a1020', s:'#e3ab7c', e:'#1a1020', p:'#7b4bd6', w:'#efe9ff', d:'#2b2140', b:'#0b0714', o:'#c9a7ff',
+               g:'#8c7bb8', y:'#c9a7ff', a:'#f2b36b', h:'#f2c94c', m:'#ff7ac6', r:'#7ad7ff', u:'#ffffff', n:'#b9a8e0', S:'#b77a52', W:'#c8c0e6', K:'#26222e', j:'#2c3550'};
+  // Batyrkhan sprite: spiky black hair, smile, white shirt, black backpack, jeans, white sneakers.
+  const KID = [['.k.kk.k.','kkkkkkkk','.kssssk.','.sesses.','..suus..','..wwww..','.wwwwww.','s.wwww.s','..jjjj..','..j..j..','..u..u..'],
+               ['.k.kk.k.','kkkkkkkk','.kssssk.','.sesses.','..suus..','..wwww..','.wwwwww.','s.wwww.s','..jjjj..','.j....j.','.u....u.']];
+  const TOP = ['..k.kk.k..','.kkkkkkkk.','.kkkkkkkk.','.kssssssk.','..sesses..','..ssssss..','..suuuus..','...SssS...','..wWsswW..','.wwwwswwKK','wwwwwwwKKK','w.wwwwKwKK','s.wwwKwwKK','..wwKwww..','..jjjjjj..'];
+  const SALUTE = ['..k.kk.k..','.kkkkkkkk.','.kkkkkkkk.','.SSSSSSSss','..sesses.s','..ssssss.s','..suuuus.s','...SssS..s','..wWsswWws','.wwwwswwww','wwwwwwwKKK','w.wwwwKwKK','s.wwwKwwKK','..wwKwww..','..jjjjjj..'];
+  const LEG_A = ['..jj..jj..','..jj..jj..','..uu..uu..'], LEG_B = ['.jj....jj.','.jj....jj.','.uu....uu.'];
+  const MAN = [TOP.concat(LEG_A), TOP.concat(LEG_B), SALUTE.concat(LEG_A)];   // walk, walk, idle salute
+  const BOT = ['...a...','...g...','.ggggg.','.gugug.','.ggggg.','..ggg..','.ggggg.','g.ggg.g','..g.g..'];
+  const UNI = ['...h............','...hh...........','..uuumm.........','.ueuuumm........','.uuuuuumm.......','....uuuuuuuuuurr','....uuuuuuuuuurr','....uuuuuuuuuu.r','....n.n....n.n..','....n.n....n.n..','....a.a....a.a..'];
+  const AGENTS = [['ИИ-аналитик', '#7ad7ff'], ['ИИ-копирайтер', '#6fd08c'], ['ИИ-дизайнер', '#ff7ac6'], ['ИИ-программист', '#c9a7ff']];
+
+  const spr = (rows, x, y, tint) => { rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const c = row[i]; if (c === '.' || c === ' ') continue; g.fillStyle = (tint && c === 'g') ? tint : PAL[c]; g.fillRect(x + i, y + j, 1, 1); } }); };
+  const R = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const mix = (a, b, t) => { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t))})`; };
+  const clamp = v => Math.max(0, Math.min(1, v));
+
+  // Chapters keyed by hero world-x. Course levels are a concept draft: edit freely.
+  const LEVELS = ['1 · Как думает ИИ-агент', '2 · Роли и промпты', '3 · Инструменты и API', '4 · Оркестр агентов', '5 · Агент приносит деньги'];
+  const CH = [
+    {x:0,    l:'Глава 1 · Степь',       t:'Мальчик из степи', p:'Юрта, звёзды и один вопрос: как всё устроено?'},
+    {x:140,  l:'Глава 2 · Университет', t:'Назарбаев Университет', p:'2015–2019. Бакалавр экономики.'},
+    {x:290,  l:'Глава 3 · Курсы',       t:'Собираю дипломы', p:'Школа трекеров Astana Hub и Product University.'},
+    {x:480,  l:'Глава 4 · Astana Hub',  t:'Трекер стартапов', p:'2020–2022. 500+ трекшн-митингов: Lean startup, HADI-циклы, юнит-экономика.'},
+    {x:620,  l:'Глава 5 · Свой бизнес', t:'Основатель', p:'taraz-okna: продажи, реклама и 90% операционки на автомате.'},
+    {x:790,  l:'Глава 6 · TEKLA AI',    t:'Портал ИИ', p:'С 2024 года CEO TEKLA AI. Из портала выходит цифровая команда.'},
+    {x:900,  l:'Глава 7 · Курс',        t:'Пять уровней курса', p:'Каждые ворота — модуль курса «Собери свою команду ИИ-агентов».', lv:true},
+    {x:1110, l:'Финал',                 t:'Единорог', p:'Один человек и команда ИИ-агентов. Ваш путь начинается здесь.', cta:true},
+  ];
+  // What pops up over the hero's head as he passes. d: draw a pixel diploma. shelf: stays in the trophy row.
+  const POPS = [
+    {x:205, d:1, t:'🎓 Назарбаев Университет', s:'бакалавр экономики · 2019', shelf:'🎓 NU'},
+    {x:335, d:1, t:'📜 Школа трекеров Astana Hub', s:'сертификат · 2020', shelf:'📜 Astana Hub'},
+    {x:385, d:1, t:'📜 Product University', s:'продакт-менеджмент · 2020', shelf:'📜 Product University'},
+    {x:545, t:'🧭 Трекер Astana Hub', s:'500+ трекшн-митингов'},
+    {x:665, t:'🪟 taraz-okna', s:'90% операционки на автомате'},
+    {x:850, t:'✦ TEKLA AI', s:'CEO · с 2024'},
+  ];
+  const POP_LEN = 42;
+  const cap = document.getElementById('cap'), capL = document.getElementById('capL'), capT = document.getElementById('capT'), capP = document.getElementById('capP'),
+        capLv = document.getElementById('capLv'), capB = document.getElementById('capB'), bar = document.getElementById('bar'), fill = bar.firstElementChild;
+  const tags = document.getElementById('tags'), shelf = document.getElementById('shelf');
+  capLv.innerHTML = LEVELS.map(s => `<li>${s}</li>`).join('');
+  CH.forEach(c => { const d = document.createElement('b'); d.style.left = (c.x / END * 100) + '%'; bar.appendChild(d); });
+  const dots = [...bar.querySelectorAll('b')];
+  POPS.forEach(p => {
+    p.el = document.createElement('div'); p.el.className = 'pop'; p.el.innerHTML = `${p.t}<small>${p.s}</small>`; tags.appendChild(p.el);
+    if (p.shelf) { p.sh = document.createElement('span'); p.sh.textContent = p.shelf; shelf.appendChild(p.sh); }
+  });
+  AGENTS.forEach(a => { a.el = document.createElement('div'); a.el.className = 'ag'; a.el.textContent = a[0]; a.el.style.setProperty('--c', a[1]); tags.appendChild(a.el); });
+  const place = (el, sx, sy, op) => { el.style.opacity = op; if (op > 0) el.style.transform = `translate(${sx}px,${sy}px) translate(-50%,-100%)`; };
+
+  let curCh = -1;
+  function caption(i) {
+    if (i === curCh) return;
+    const first = curCh < 0; curCh = i;
+    const put = () => { const c = CH[i]; capL.textContent = c.l; capT.textContent = c.t; capP.textContent = c.p; capLv.hidden = !c.lv; capB.hidden = !c.cta; cap.classList.remove('swap'); };
+    if (first || reduce) put(); else { cap.classList.add('swap'); setTimeout(put, 250); }
+  }
+
+  const STARS = Array.from({length:60}, (_, i) => ({x:(i * 97) % 400, y:(i * 53) % 46, t:i}));
+  const FLOW = Array.from({length:90}, (_, i) => ({x:(i * 131) % WORLD, c:i % 3}));
+  let prog = 0, shown = 0, visible = false, raf = 0;
+
+  function frame(now) {
+    raf = 0;
+    shown += (prog - shown) * (reduce ? 1 : .18);           // smooth follow of the scroll
+    const hx = 20 + shown * (END - 20);
+    const lead = .32 + .3 * clamp((hx - 840) / 60);          // after the portal the camera leaves room for the agents behind
+    const cam = Math.max(0, Math.min(WORLD - W, hx - W * lead)), X = v => Math.round(v - cam);
+    const k = pc.clientWidth / W, ky = pc.clientHeight / H;   // canvas px → CSS px
+    const dawn = Math.max(0, (hx - 980) / 180);              // night → sunrise at the finale
+
+    const sky = g.createLinearGradient(0, 0, 0, GROUND);
+    sky.addColorStop(0, mix('#0d0a18', '#3b1f6b', dawn)); sky.addColorStop(1, mix('#3a2266', '#f2b36b', dawn));
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    STARS.forEach(s => { const a = (.5 + .5 * Math.sin(now / 600 + s.t)) * (1 - dawn); if (a < .05) return; g.globalAlpha = a; R('#fff', ((s.x - cam * .1) % 400 + 400) % 400 * W / 400, s.y, 1, 1); });
+    g.globalAlpha = 1;
+    const sy = 30 - dawn * 14; g.fillStyle = mix('#f6d3a1', '#ffd36b', dawn); g.beginPath(); g.arc(W * .8, sy, 6 + dawn * 3, 0, 7); g.fill();
+
+    // far mountains (parallax) and ground
+    g.fillStyle = mix('#2a1a48', '#7a4a8f', dawn * .7);
+    for (let i = -1; i < W / 40 + 2; i++) { const bx = i * 40 - (cam * .3) % 40; g.beginPath(); g.moveTo(bx, GROUND); g.lineTo(bx + 20, GROUND - 22 - (i * 7 & 7)); g.lineTo(bx + 40, GROUND); g.fill(); }
+    R(mix('#1a1030', '#3d2a55', dawn), 0, GROUND, W, H - GROUND);
+    R(mix('#2e1f52', '#6b4c7a', dawn), 0, GROUND, W, 1);
+    FLOW.forEach(f => { const fx = X(f.x); if (fx > -2 && fx < W) R(['#a26bff', '#c9a7ff', '#f2b36b'][f.c], fx, GROUND + 3 + (f.x % 9), 1, 1); });
+
+    // Ch1: yurt
+    let x = X(40);
+    if (x > -40 && x < W) { R('#e8e0f0', x, GROUND - 10, 24, 10); R('#e8e0f0', x + 2, GROUND - 13, 20, 3); R('#e8e0f0', x + 5, GROUND - 15, 14, 2); R('#e8e0f0', x + 9, GROUND - 16, 6, 1);
+      R('#7b4bd6', x, GROUND - 8, 24, 2); R('#3a2266', x + 10, GROUND - 7, 4, 7); R('#f2b36b', x + 11, GROUND - 6, 2, 1); }
+    // Ch2: university: columns, pediment and a sky-blue flag
+    x = X(178);
+    if (x > -50 && x < W) { R('#d9d0ea', x, GROUND - 18, 40, 18); for (let i = 0; i < 6; i++) R('#a99cc8', x + 3 + i * 7, GROUND - 16, 2, 14);
+      for (let j = 0; j < 6; j++) R('#e8e0f0', x - 1 + j * 3.5, GROUND - 19 - j, 42 - j * 7, 1);
+      R('#3a2266', x + 17, GROUND - 9, 6, 9); R('#efe9ff', x + 20, GROUND - 34, 1, 10); R('#3fb6e8', x + 21, GROUND - 34, 7, 4); R('#f2c94c', x + 24, GROUND - 33, 1, 1); }
+    // Ch3: course scrolls float, then lift away once collected
+    [330, 380].forEach(cx => {
+      const t = hx > cx ? Math.min(1, (hx - cx) / 20) : 0, sx = X(cx), syy = GROUND - 24 + Math.sin(now / 400 + cx) * 2 - t * 20;
+      if (t >= 1 || sx < -10 || sx > W) return; g.globalAlpha = 1 - t; R('#f2c94c', sx, syy, 7, 5); R('#fff6d5', sx + 1, syy + 1, 5, 1); R('#fff6d5', sx + 1, syy + 3, 3, 1); g.globalAlpha = 1; });
+    // Ch4: Astana Hub tower; startups sprout as the tracker walks by
+    x = X(520);
+    if (x > -30 && x < W) { R('#24366e', x, GROUND - 42, 18, 42); R('#3a55a8', x + 2, GROUND - 46, 14, 4); R('#7ad7ff', x + 8, GROUND - 52, 2, 6);
+      for (let j = 0; j < 8; j++) for (let i = 0; i < 3; i++) R((i + j * 2 + Math.floor(now / 800)) % 5 ? '#7ad7ff' : '#1a2850', x + 3 + i * 5, GROUND - 40 + j * 5, 3, 2); }
+    for (let s = 0; s < 6; s++) { const px = 548 + s * 11, h = Math.round(clamp((hx - px + 10) / 25) * (5 + s % 3 * 2)); x = X(px); if (h < 1 || x < -3 || x > W) continue;
+      R('#6fd08c', x, GROUND - h, 1, h); R('#9be7b0', x - 1, GROUND - h, 1, 1); R('#9be7b0', x + 1, GROUND - h + 1, 1, 1); if (h > 6) R('#f2c94c', x, GROUND - h - 1, 1, 1); }
+    // Ch5: taraz-okna (a house with a big window)
+    x = X(650);
+    if (x > -30 && x < W) { R('#e8e0f0', x, GROUND - 20, 24, 20); for (let j = 0; j < 7; j++) R('#b4505a', x - 2 + j * 2, GROUND - 21 - j, 28 - j * 4, 1);
+      R('#ffffff', x + 4, GROUND - 16, 16, 11); R('#7ad7ff', x + 5, GROUND - 15, 6, 4); R('#7ad7ff', x + 13, GROUND - 15, 6, 4); R('#7ad7ff', x + 5, GROUND - 10, 6, 4); R('#7ad7ff', x + 13, GROUND - 10, 6, 4);
+      R('#c9eaff', x + 6 + Math.floor(now / 300) % 4, GROUND - 14, 1, 2); }
+    // Ch6: AI portal
+    x = X(830);
+    if (x > -30 && x < W) { const pul = .6 + .4 * Math.sin(now / 300); g.globalAlpha = .35 * pul; R('#a26bff', x - 4, GROUND - 30, 22, 30); g.globalAlpha = 1;
+      R('#4a2a90', x, GROUND - 26, 14, 26); g.fillStyle = mix('#a26bff', '#ffffff', pul * .6); g.fillRect(x + 2, GROUND - 24, 10, 24); R('#c9a7ff', x + 6, GROUND - 30, 2, 4); }
+    // Ch7: five course gates
+    for (let q = 0; q < 5; q++) { const gx = 920 + q * 40; x = X(gx); if (x < -14 || x > W) continue; const on = hx > gx + 4;
+      const c = on ? '#c9a7ff' : '#3a2a63'; R(c, x, GROUND - 18, 2, 18); R(c, x + 10, GROUND - 18, 2, 18); R(c, x, GROUND - 20, 12, 2); R(on ? '#f2b36b' : '#3a2a63', x + 5, GROUND - 24, 2, 3);
+      if (on) { g.globalAlpha = .18; R('#a26bff', x + 2, GROUND - 18, 8, 18); g.globalAlpha = 1; } }
+    // Finale: rainbow + unicorn
+    x = X(1150);
+    if (x > -40 && x < W + 10) {
+      if (dawn > .6) { g.globalAlpha = Math.min(1, (dawn - .6) * 2.5) * .8; ['#ff6b6b', '#f2c94c', '#6fd08c', '#7ad7ff', '#a26bff'].forEach((c, i) => { g.strokeStyle = c; g.lineWidth = 1.5; g.beginPath(); g.arc(x + 8, GROUND, 34 - i * 2, Math.PI, 0); g.stroke(); }); g.globalAlpha = 1; }
+      spr(UNI, x, GROUND - UNI.length + Math.round(Math.sin(now / 500)), null);
+      if (dawn > .8) for (let i = 0; i < 6; i++) { const a = now / 400 + i; R('#fff6d5', x + 8 + Math.cos(a) * 14, GROUND - 14 + Math.sin(a * 1.3) * 10, 1, 1); }
+    }
+
+    // agents step out of the portal and follow the hero, each with a glow and a role label
+    AGENTS.forEach((a, i) => {
+      const born = clamp((hx - 845 - i * 12) / 14);
+      if (!born) { place(a.el, 0, 0, 0); return; }
+      const wx = Math.max(837, hx - 15 - i * 13), bx = X(wx), by = GROUND - BOT.length - Math.round(Math.abs(Math.sin(now / 250 + i)) * 2);
+      g.globalAlpha = .5 * born; R(a[1], bx, GROUND, 7, 1); g.globalAlpha = born;
+      g.shadowColor = a[1]; g.shadowBlur = 6 * k; spr(BOT, bx, by, a[1]); g.shadowBlur = 0; g.globalAlpha = 1;
+      place(a.el, (bx + 3.5) * k, (by - 2) * ky - i * 24, born);
+    });
+    // hero: a kid until the diploma, then grown up
+    const walking = Math.abs(prog - shown) > .0005, set = hx > 210 ? MAN : KID, body = walking ? set[Math.floor(hx / 4) % 2] : (set[2] || set[0]);
+    const top = GROUND - body.length;
+    spr(body, X(hx), top, null);
+
+    // pop-ups over the head: rise, hold, fade; diplomas also go to the trophy row
+    POPS.forEach(p => {
+      const t = (hx - p.x) / POP_LEN, live = t > 0 && t < 1;
+      if (p.sh) p.sh.classList.toggle('on', t > .6);
+      if (!live) { place(p.el, 0, 0, 0); return; }
+      const rise = clamp(t / .25), op = Math.min(clamp(t / .1), clamp((1 - t) / .15)), cx = X(hx) + body[0].length / 2, iy = top - 4 - rise * 8;
+      g.globalAlpha = op;
+      if (p.d) { R('#f2c94c', cx - 4, iy - 5, 9, 6); R('#fff6d5', cx - 3, iy - 4, 7, 4); R('#c9a7ff', cx - 2, iy - 3, 4, 1); R('#e0525e', cx + 2, iy - 2, 2, 2); }
+      else for (let s = 0; s < 5; s++) { const a = now / 300 + s * 1.26; R('#f2c94c', cx + Math.cos(a) * 6, iy - 2 + Math.sin(a) * 3, 1, 1); }
+      g.globalAlpha = 1;
+      place(p.el, cx * k, (iy - 7) * ky, op);
+    });
+
+    // UI
+    const chi = CH.reduce((a, c, i) => hx >= c.x ? i : a, 0); caption(chi);
+    if (CH[chi].lv) { const lvl = Math.max(0, Math.min(4, Math.floor((hx - 920) / 40))); [...capLv.children].forEach((li, i) => li.className = hx > 924 + i * 40 ? (i === lvl ? 'now' : 'done') : ''); }
+    fill.style.width = (shown * 100) + '%'; dots.forEach((d, i) => d.classList.toggle('on', hx >= CH[i].x));
+
+    if (visible) raf = requestAnimationFrame(frame);
+  }
+
+  function measure() {
+    const r = sec.getBoundingClientRect(); prog = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+  }
+  function fit() { W = Math.max(120, Math.round(H * pc.clientWidth / pc.clientHeight)); pc.width = W; pc.height = H; }
+  fit(); measure(); shown = prog;
+  addEventListener('resize', measure);
+  new ResizeObserver(fit).observe(pc);   // caption height changes the scene size: keep pixels square
+  addEventListener('scroll', measure, {passive:true});
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(sec);
+  raf = requestAnimationFrame(frame);
+})();
+
+/* GUIDE "Текла": a tiny agent made of the portrait's own stars. It walks along the bottom edge and points at
+   what matters on screen. No dialogs, no model, no network: a scripted simulation. */
+(() => {
+  const cv = document.getElementById('gfx'), g = cv.getContext('2d');
+  // 12x12 sprite. v body, l rim, d visor, E eyes, a antenna light, m visor glint; last 2 rows are legs
+  const SPR = ['.....a......', '.....v......', '...vvvvvv...', '..vllllllv..', '.vlddddddlv.', '.vldEddEdlv.',
+               '.vlddddddlv.', '.vlddmmddlv.', '..vllllllv..', '...vvvvvv...', '..v.vvvv.v..', '....v..v....'];
+  const LEG_B = '...v....v...';
+  const COL = {v:[150,110,240], l:[214,190,255], d:[46,34,92], E:[255,214,120], a:[255,214,120], m:[122,215,255]};
+  const PX = [];
+  SPR.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') PX.push({x, y, c}); }));
+
+  let W, H, cell, size, x, tx, face = 1, lift = 0, liftT = 0;
+  function fit() {
+    const d = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    cell = W < 900 ? 4 : 5; size = cell * 12;
+    if (x === undefined) x = tx = W - size;
+    x = Math.min(x, W - size * .7); tx = Math.min(tx, W - size * .7);
+  }
+  fit(); addEventListener('resize', fit);
+  const baseY = () => H - 16 - size - lift;          // top-left y of the sprite
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+
+  // birth: each sprite pixel flies in from a star of the portrait
+  let state = 'wait', born = 0, flights = [];
+  function birth(now) {
+    const pts = (window.meStars && window.meStars()) || [];
+    const pool = pts.filter(p => p.l > .45);
+    flights = PX.map(() => {
+      const p = pool.length ? pool[Math.floor(Math.random() * pool.length)] : {x: W * .7, y: H * .4, col: [255, 236, 205]};
+      return {sx: p.x, sy: p.y, col: p.col, d: Math.random() * 700};
+    });
+    state = reduce ? 'live' : 'fly'; born = now;
+  }
+  const FLY = 1700;
+
+  // what to point at, in page order; each one once, when it is well in view
+  const KEYS = ['.hero .btn.ghost', '#cv .job', '#cv .cv-card .btn', '#picks button', '#projects .card', '.cert', '#contact .btn'];
+  const targets = KEYS.map(s => document.querySelector(s)).filter(Boolean), vis = new Set(), done = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => e.intersectionRatio >= .9 ? vis.add(e.target) : vis.delete(e.target)), {threshold: [0, .9]});
+  targets.forEach(el => io.observe(el));
+  const story = document.getElementById('story');
+  let hideG = 0, fade = 1;
+  if (story) new IntersectionObserver(([e]) => { hideG = e.isIntersecting; }).observe(story);   // the story has its own hero: step aside
+
+  let task = null, pointUntil = 0, idleUntil = 0, last = performance.now();
+  const inView = r => r.bottom > 40 && r.top < H - size - 30;
+  function think(now) {
+    if (task) {
+      const r = task.getBoundingClientRect();
+      if (!inView(r)) { task.classList.remove('g-hl'); task = null; return; }
+      if (pointUntil) { if (now > pointUntil) { task.classList.remove('g-hl'); done.add(task); task = null; pointUntil = 0; idleUntil = now + 2500; } return; }
+      tx = Math.max(size * .2, Math.min(W - size * 1.2, r.left + r.width / 2 - size / 2 + (r.left + r.width / 2 > W / 2 ? -size : size)));
+      if (Math.abs(tx - x) < 2) { task.classList.remove('g-hl'); void task.offsetWidth; task.classList.add('g-hl'); pointUntil = now + 2800; }
+      return;
+    }
+    task = targets.find(el => vis.has(el) && !done.has(el) && inView(el.getBoundingClientRect())) || null;
+    if (!task && now > idleUntil && Math.abs(tx - x) < 2) {    // wander a bit, mostly on the right side
+      tx = Math.max(size * .2, Math.min(W - size * 1.2, W * (.45 + Math.random() * .55) - size / 2));
+      idleUntil = now + 4000 + Math.random() * 5000;
+    }
+  }
+
+  function dot(px, py, r, col, a) { g.globalAlpha = a; g.fillStyle = `rgb(${col})`; g.beginPath(); g.arc(px, py, r, 0, 6.283); g.fill(); }
+
+  function frame(now) {
+    const dt = Math.min(50, now - last); last = now;
+    g.clearRect(0, 0, W, H);
+    lift += (liftT - lift) * .08;
+    if (state === 'wait') { requestAnimationFrame(frame); return; }
+    const by = baseY();
+
+    if (state === 'fly') {
+      let done = true;
+      PX.forEach((p, i) => {
+        const f = flights[i], k = Math.max(0, Math.min(1, (now - born - f.d) / FLY)), e = ease(k);
+        if (k < 1) done = false;
+        const ex = x + (p.x + .5) * cell, ey = by + (p.y + .5) * cell;
+        const px = f.sx + (ex - f.sx) * e, py = f.sy + (ey - f.sy) * e - Math.sin(e * Math.PI) * 60;
+        dot(px, py, cell * (.25 + .2 * e), mix(f.col, COL[p.c], e), .5 + .5 * e);
+      });
+      g.globalAlpha = 1;
+      if (done) state = 'live';
+      requestAnimationFrame(frame); return;
+    }
+
+    fade += ((hideG ? 0 : 1) - fade) * .1;
+    if (fade < .02) { cv.style.opacity = 0; requestAnimationFrame(frame); return; }
+    cv.style.opacity = fade.toFixed(2);
+    think(now);
+    const dist = tx - x, walking = Math.abs(dist) >= 2;
+    if (walking && !reduce) { face = Math.sign(dist); x += face * Math.min(Math.abs(dist), .14 * dt); }
+    else if (walking) x = tx;
+    const bob = walking ? -Math.abs(Math.sin(now / 110)) * 3 : Math.sin(now / 600) * 1.5;
+    const step = walking && Math.floor(now / 160) % 2, glow = .55 + .45 * Math.sin(now / 380);
+    const blink = Math.floor(now / 3300) % 2 && (now % 3300) < 130;
+
+    // pointer: a constellation line from the antenna to the element
+    if (task && pointUntil) {
+      const r = task.getBoundingClientRect(), k = 1 - (pointUntil - now) / 2800;
+      const ax = x + 5.5 * cell, ay = by + bob;
+      const bx = Math.max(r.left + 8, Math.min(r.right - 8, ax)), byy = r.bottom < ay - 20 ? r.bottom + 8 : null;
+      if (byy !== null) {
+        const len = Math.hypot(bx - ax, byy - ay), n = Math.floor(len / 11), a = Math.min(1, k * 6, (1 - k) * 4);
+        for (let i = 1; i < n; i++) {
+          const s = i / n, tw = .5 + .5 * Math.sin(now / 160 - i * .9);
+          dot(ax + (bx - ax) * s, ay + (byy - ay) * s, 1.1 + tw * .9, [214, 190, 255], a * (.25 + .6 * tw));
+        }
+      }
+    }
+    // soft shadow
+    g.globalAlpha = .28; g.fillStyle = '#a26bff';
+    g.beginPath(); g.ellipse(x + size / 2, by + size + 4 - bob * 0, size * (.3 + bob * .01), 2.5, 0, 0, 6.283); g.fill();
+    PX.forEach(p => {
+      let c = p.c, px = p.x, a = 1;
+      if (p.y === 11 && step) { const j = LEG_B.indexOf('v', p.x === 4 ? 0 : 5); px = j; }
+      if (c === 'E') { if (blink) c = 'd'; px += walking ? (face > 0 ? .5 : -.5) : 0; }
+      if (c === 'a') a = glow;
+      if (c === 'm') a = .6 + .4 * Math.sin(now / 250);
+      const yy = p.y >= 10 ? 0 : bob;                  // legs stay on the ground
+      dot(x + (px + .5) * cell, by + (p.y + .5) * cell + yy, cell * (c === 'd' ? .36 : .46), COL[c], a);
+    });
+    g.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  // borrow stars once the portrait is mostly assembled (sooner if the visitor already scrolled away)
+  const start = () => { if (state === 'wait') birth(performance.now()); };
+  setTimeout(start, reduce ? 0 : 7500);
+  addEventListener('scroll', function s() { if (scrollY > innerHeight * .6) { setTimeout(start, 400); removeEventListener('scroll', s); } }, {passive: true});
+})();
+
+/* AGENTS demo: pick a task, four pixel agents pass it along. Scripted, no real AI calls. */
+(() => {
+  const picks = [...document.querySelectorAll('#picks button')], agents = [...document.querySelectorAll('#pipe .agent')],
+        pkt = document.getElementById('pkt'), res = document.getElementById('res'), resT = document.getElementById('resT');
+  const BOT = ['...a...','...g...','.ggggg.','.gugug.','.ggggg.','..ggg..','.ggggg.','g.ggg.g','..g.g..'];
+  agents.forEach(a => {
+    const g = a.querySelector('canvas').getContext('2d'), c = getComputedStyle(a).getPropertyValue('--c').trim();
+    BOT.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '.') return; g.fillStyle = ch === 'g' ? c : ch === 'a' ? '#f2b36b' : '#fff'; g.fillRect(x, y, 1, 1); }));
+  });
+  const TASKS = {
+    ads:     {out: ['3 сегмента аудитории', '6 заголовков и 3 текста', '4 баннера', 'кампания запущена, заявки в CRM'], r: '4 минуты вместо 2 дней'},
+    support: {out: ['42 частых вопроса', 'ответы в тоне бренда', 'карточки с ценами', 'бот в WhatsApp 24/7'], r: 'ответ клиенту за 30 секунд'},
+    report:  {out: ['данные из 3 таблиц', 'выводы на 1 страницу', '5 понятных графиков', 'отчёт сам приходит в Telegram'], r: '0 часов ручной работы в неделю'},
+  };
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const centre = a => a.offsetLeft + a.offsetWidth / 2 - 6;
+  let busy = false;
+  picks.forEach(b => b.onclick = async () => {
+    if (busy) return; busy = true;
+    const t = TASKS[b.dataset.t];
+    picks.forEach(p => { p.classList.toggle('sel', p === b); p.disabled = true; });
+    res.hidden = true; agents.forEach(a => { a.className = 'agent'; a.querySelector('.out').textContent = ''; });
+    pkt.style.transition = 'none'; pkt.style.left = centre(agents[0]) + 'px'; void pkt.offsetWidth; pkt.style.transition = ''; pkt.style.opacity = 1;
+    for (let i = 0; i < agents.length; i++) {
+      pkt.style.left = centre(agents[i]) + 'px'; await wait(i ? 600 : 200);
+      agents[i].classList.add('on'); await wait(1100);
+      agents[i].querySelector('.out').textContent = '✓ ' + t.out[i]; agents[i].className = 'agent done';
+    }
+    pkt.style.opacity = 0; resT.textContent = t.r; res.hidden = false;
+    picks.forEach(p => p.disabled = false); busy = false;
+  });
+})();
+
+/* project card tilt */
+if (!reduce && matchMedia('(hover:hover)').matches) document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`; });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
+
+/* certificate lightbox */
+const box = document.getElementById('box');
+document.querySelectorAll('.cert').forEach(img => img.onclick = () => { box.firstElementChild.src = img.src; box.firstElementChild.alt = img.alt; box.classList.add('open'); });
+box.onclick = () => box.classList.remove('open');
+addEventListener('keydown', e => e.key === 'Escape' && box.classList.remove('open'));
+</script>
+</body>
+</html>
