@@ -37,14 +37,19 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .logo b{color:var(--violet)}
 nav ul{display:flex;gap:36px;list-style:none;font-size:15px;color:var(--muted)}
 nav ul a:hover{color:var(--text)}
-nav .btn{padding:6px 6px 6px 18px;font-size:14px}
+nav .btn{padding:6px 6px 6px 18px;font-size:14px;white-space:nowrap}
 nav .btn i{width:28px;height:28px}
 .nav-r{display:flex;align-items:center;gap:14px;flex-shrink:0}
 @media (max-width:1180px){nav ul{gap:22px}}
-.lang{display:flex;flex-shrink:0;white-space:nowrap;padding:3px;border:1px solid var(--line);border-radius:99px;background:rgba(13,10,24,.45);cursor:pointer;font:600 13px/1 Manrope,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--muted)}
-.lang span{padding:7px 11px;border-radius:99px;transition:.2s}
-.lang span.on{background:var(--violet);color:#fff}
+.lw{position:relative;flex-shrink:0}
+.lang{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 13px;border:1px solid var(--line);border-radius:99px;background:rgba(13,10,24,.45);cursor:pointer;font:600 13px/1 Manrope,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--text)}
+.lang i{font-style:normal;font-size:9px;color:var(--muted)}
 .lang:hover{border-color:var(--violet)}
+.lmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:60;display:none;min-width:160px;padding:6px;border:1px solid var(--line);border-radius:14px;background:#151026;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.lmenu.open{display:block}
+.lmenu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--text);font:600 14px/1.2 Manrope,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;text-align:left;cursor:pointer}
+.lmenu button:hover{background:rgba(162,107,255,.15)}
+.lmenu button.on{background:var(--violet);color:#fff}
 /* Chinese: system CJK fonts fill in where Unbounded/Manrope have no glyphs */
 html:lang(zh-CN) body{font-family:Manrope,"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
 html:lang(zh-CN) h1,html:lang(zh-CN) h2,html:lang(zh-CN) h3,html:lang(zh-CN) h5,html:lang(zh-CN) .stat b,html:lang(zh-CN) .result b,html:lang(zh-CN) .facts div b{font-family:Unbounded,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;letter-spacing:0}
@@ -272,7 +277,13 @@ footer small{color:var(--muted)}
   </a>
   <ul><li><a href="#cv">Резюме</a></li><li><a href="#story">История</a></li><li><a href="#agents">ИИ-агенты</a></li><li><a href="#projects">Проекты</a></li><li><a href="#contact">Курс</a></li></ul>
   <div class="nav-r">
-    <button class="lang" id="lang" type="button" aria-label="Язык / 语言"><span data-l="ru">RU</span><span data-l="zh">中文</span></button>
+    <div class="lw">
+      <button class="lang" id="lang" type="button" aria-label="Язык · Тіл · Language · 语言" aria-haspopup="true" aria-expanded="false"><span id="langCur">RU</span><i>▼</i></button>
+      <div class="lmenu" id="langMenu" role="menu">
+        <button type="button" role="menuitem" data-l="ru">🇷🇺 Русский</button><button type="button" role="menuitem" data-l="kk">🇰🇿 Қазақша</button>
+        <button type="button" role="menuitem" data-l="en">🇬🇧 English</button><button type="button" role="menuitem" data-l="zh">🇨🇳 中文</button>
+      </div>
+    </div>
     <a class="btn" href="#contact">Обсудить проект <i>→</i></a>
   </div>
 </div></nav>
@@ -455,8 +466,9 @@ footer small{color:var(--muted)}
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* LANGUAGE: Russian is the source text. ZH maps each Russian string to Chinese; the page swaps text nodes and
-   attributes in place. Strings built by scripts go through tr(). Choice: ?lang=zh|ru, then saved, then browser. */
+/* LANGUAGE: Russian is the source text. ZH, KK and EN map each Russian string to its translation; the page swaps
+   text nodes and attributes in place (any language → Russian → the chosen one). Strings built by scripts go through
+   tr(). Choice: ?lang=ru|kk|en|zh, then saved, then the browser language (Chinese, Kazakh or English, else Russian). */
 const ZH = {
   'TEKLA AI — Батырхан Сеитханов': 'TEKLA AI — 巴特尔汗·塞伊特哈诺夫',
   'TEKLA AI. Резюме и портфолио Батырхана Сеитханова: ИИ-агенты, автоматизация, продукт. Курсы по ИИ-агентам.': 'TEKLA AI。巴特尔汗·塞伊特哈诺夫的简历与作品集：AI 智能体、自动化、产品。AI 智能体课程。',
@@ -539,29 +551,204 @@ const ZH = {
   'данные из 3 таблиц': '来自 3 张表的数据', 'выводы на 1 страницу': '1 页结论', '5 понятных графиков': '5 张清晰的图表',
   'отчёт сам приходит в Telegram': '报告自动发送到 Telegram', '0 часов ручной работы в неделю': '每周 0 小时手工劳动',
 };
-const RU = Object.fromEntries(Object.entries(ZH).map(([r, z]) => [z, r]));
+const KK = {
+  'TEKLA AI — Батырхан Сеитханов': 'TEKLA AI — Батырхан Сейітханов',
+  'TEKLA AI. Резюме и портфолио Батырхана Сеитханова: ИИ-агенты, автоматизация, продукт. Курсы по ИИ-агентам.': 'TEKLA AI. Батырхан Сейітхановтың түйіндемесі мен портфолиосы: ЖИ-агенттер, автоматтандыру, өнім. ЖИ-агенттер бойынша курстар.',
+  'Резюме': 'Түйіндеме', 'История': 'Тарих', 'ИИ-агенты': 'ЖИ-агенттер', 'Проекты': 'Жобалар', 'Курс': 'Курс',
+  'Обсудить проект': 'Жобаны талқылау',
+  'TEKLA AI · резюме основателя': 'TEKLA AI · негізін қалаушының түйіндемесі',
+  'Батырхан': 'Батырхан', 'Сеитханов': 'Сейітханов',
+  'CEO TEKLA AI · трекер стартапов Astana Hub · выпускник Назарбаев Университета.': 'TEKLA AI CEO · Astana Hub стартап трекері · Назарбаев Университетінің түлегі.',
+  'Смотреть резюме': 'Түйіндемені көру', 'Курс по ИИ-агентам': 'ЖИ-агенттер курсы',
+  'Портрет Батырхана из звёзд': 'Жұлдыздардан құралған Батырхан портреті',
+  'Проведите мышью по небу: звёзды соединяются, как агенты': 'Тышқанды аспан бойымен жүргізіңіз: жұлдыздар агенттер сияқты байланысады',
+  'трекшн-митингов со стартапами': 'стартаптармен трекшн-кездесу',
+  'операционки автоматизировал в своём бизнесе': 'өз бизнесімде операциялық жұмысты автоматтандырдым',
+  'призовых места на конкурсах и хакатонах': 'байқаулар мен хакатондарда жүлделі орын',
+  'ментор TreeHacks, 2021': 'TreeHacks менторы, 2021',
+  'Батырхан Сеитханов': 'Батырхан Сейітханов',
+  'CEO TEKLA AI · трекер стартапов': 'TEKLA AI CEO · стартап трекері',
+  'Город': 'Қала', 'Алматы': 'Алматы', 'Почта': 'Пошта',
+  'Нанять меня': 'Мені жалдау', 'Коротко': 'Қысқаша',
+  'Опыт': 'Тәжірибе', '2024 — сейчас': '2024 — қазір', '2020 — сейчас': '2020 — қазір',
+  'TEKLA AI · ИИ-агенты для бизнеса': 'TEKLA AI · бизнеске арналған ЖИ-агенттер',
+  'Основатель': 'Негізін қалаушы', 'taraz-okna · 90% операционки на автомате': 'taraz-okna · операциялық жұмыстың 90%-ы автоматты',
+  'Трекер': 'Трекер', 'Astana Hub · 500+ трекшн-митингов': 'Astana Hub · 500+ трекшн-кездесу',
+  'Образование': 'Білімі', 'Назарбаев Университет': 'Назарбаев Университеті', 'бакалавр экономики': 'экономика бакалавры',
+  'Product University · Школа трекеров Astana Hub': 'Product University · Astana Hub трекерлер мектебі',
+  'продакт-менеджмент, сертификация трекеров': 'продакт-менеджмент, трекерлерді сертификаттау',
+  'Достижения': 'Жетістіктер', '🎓 Ментор TreeHacks · Stanford 2021': '🎓 TreeHacks менторы · Stanford 2021',
+  '🏆 YICGG 2019 · Джакарта': '🏆 YICGG 2019 · Джакарта',
+  'Навыки': 'Дағдылар', 'ИИ-агенты и LLM': 'ЖИ-агенттер және LLM', 'Чат-боты': 'Чат-боттар', 'Zero-code': 'Zero-code',
+  'Юнит-экономика': 'Юнит-экономика', 'CustDev': 'CustDev', 'HADI-циклы': 'HADI-циклдер',
+  'Google и Facebook Ads': 'Google және Facebook Ads',
+  'Хочу на курс': 'Курсқа жазылу', 'Собранные дипломы': 'Жиналған дипломдар', 'пропустить ↓': 'өткізіп жіберу ↓',
+  'Демо · ИИ-агенты': 'Демо · ЖИ-агенттер', 'Выберите задачу': 'Міндетті таңдаңыз',
+  'рабочего времени можно автоматизировать': 'жұмыс уақытын автоматтандыруға болады',
+  '$4.4 трлн': '$4.4 трлн', 'в год может дать экономике генеративный ИИ': 'генеративті ЖИ экономикаға жылына бере алады',
+  'McKinsey, «The economic potential of generative AI», 2023': 'McKinsey, «The economic potential of generative AI», 2023',
+  'Задача:': 'Міндет:', '📣 Запустить рекламу': '📣 Жарнама іске қосу', '💬 Отвечать клиентам': '💬 Клиенттерге жауап беру', '📊 Отчёт за неделю': '📊 Апталық есеп',
+  'ИИ-аналитик': 'ЖИ-талдаушы', 'ИИ-копирайтер': 'ЖИ-копирайтер', 'ИИ-дизайнер': 'ЖИ-дизайнер', 'ИИ-программист': 'ЖИ-бағдарламашы',
+  'пример работы, демо-симуляция': 'жұмыс мысалы, демо-симуляция', 'Внедрить в мой бизнес': 'Менің бизнесіме енгізу', 'Научиться самому': 'Өзім үйренемін',
+  'Инновации в деле': 'Іс жүзіндегі инновациялар', 'Бизнесы и продукты, которые я запускал.': 'Мен іске қосқан бизнестер мен өнімдер.',
+  'Основатель · 2020': 'Негізін қалаушы · 2020',
+  'Пластиковые окна. Отдел продаж, реклама и 90% операционки на автоматизации.': 'Пластик терезелер. Сату бөлімі, жарнама және операциялық жұмыстың 90%-ы автоматтандырылған.',
+  'Обложка платформы Larns': 'Larns платформасының мұқабасы', 'EdTech · основатель': 'EdTech · негізін қалаушы',
+  'P2P-платформа обучения: реальные кейсы, обмен опытом и геймификация для детей и взрослых.': 'P2P оқыту платформасы: нақты кейстер, тәжірибе алмасу және балалар мен ересектерге арналған геймификация.',
+  'Офлайн': 'Офлайн', 'Комната, где можно разбить посуду и снять стресс. Офлайн-бизнес с онлайн-воронкой.': 'Ыдыс сындырып, стрестен арылуға болатын бөлме. Онлайн-воронкасы бар офлайн-бизнес.',
+  'Путь': 'Жол', 'Дипломы и сертификаты': 'Дипломдар мен сертификаттар', 'Нажмите на документ, чтобы открыть его.': 'Құжатты ашу үшін оны басыңыз.',
+  'Бакалавр экономики.': 'Экономика бакалавры.', 'Диплом Назарбаев Университета': 'Назарбаев Университетінің дипломы',
+  'Школа трекеров Astana Hub': 'Astana Hub трекерлер мектебі',
+  'Lean startup, HADI-циклы, ценностное предложение, продуктовая стратегия.': 'Lean startup, HADI-циклдер, құндылық ұсынысы, өнім стратегиясы.',
+  'Сертификат Astana Hub': 'Astana Hub сертификаты',
+  'Юнит-экономика, когортный анализ, LTV, Retention, Product/Market Fit, A/B-тесты, CustDev.': 'Юнит-экономика, когорттық талдау, LTV, Retention, Product/Market Fit, A/B-тесттер, CustDev.',
+  'Сертификат Product University': 'Product University сертификаты',
+  'Трекер Astana Hub': 'Astana Hub трекері', '500+ трекшн-митингов со стартапами.': 'Стартаптармен 500+ трекшн-кездесу.',
+  'ИИ-агенты для бизнеса и собственный курс.': 'Бизнеске арналған ЖИ-агенттер және өз курсым.',
+  'TEKLA AI · скоро курс': 'TEKLA AI · курс жақында', 'Соберите свою команду ИИ-агентов': 'Өз ЖИ-агенттер командаңызды жинаңыз',
+  'Курс об агентах и автоматизации для предпринимателей: без воды и «магии», только системы, которые экономят время и деньги.': 'Кәсіпкерлерге арналған агенттер мен автоматтандыру курсы: артық сөз бен «сиқырсыз», тек уақыт пен ақшаны үнемдейтін жүйелер.',
+  'Хочу в список ожидания': 'Күту тізіміне жазылу', 'Или внедрю агентов вам': 'Немесе агенттерді сізге енгіземін',
+  'Алматы, Казахстан': 'Алматы, Қазақстан', '© 2026 Батырхан Сеитханов': '© 2026 Батырхан Сейітханов',
+  // story
+  '1 · Как думает ИИ-агент': '1 · ЖИ-агент қалай ойлайды', '2 · Роли и промпты': '2 · Рөлдер мен промпттар', '3 · Инструменты и API': '3 · Құралдар мен API',
+  '4 · Оркестр агентов': '4 · Агенттер оркестрі', '5 · Агент приносит деньги': '5 · Агент ақша әкеледі',
+  'Глава 1 · Степь': '1-тарау · Дала', 'Мальчик из степи': 'Даладан шыққан бала', 'Юрта, звёзды и один вопрос: как всё устроено?': 'Киіз үй, жұлдыздар және бір сұрақ: бәрі қалай жұмыс істейді?',
+  'Глава 2 · Университет': '2-тарау · Университет', '2015–2019. Бакалавр экономики.': '2015–2019. Экономика бакалавры.',
+  'Глава 3 · Курсы': '3-тарау · Курстар', 'Собираю дипломы': 'Дипломдар жинаймын', 'Школа трекеров Astana Hub и Product University.': 'Astana Hub трекерлер мектебі және Product University.',
+  'Глава 4 · Astana Hub': '4-тарау · Astana Hub', 'Трекер стартапов': 'Стартап трекері',
+  '2020–2022. 500+ трекшн-митингов: Lean startup, HADI-циклы, юнит-экономика.': '2020–2022. 500+ трекшн-кездесу: Lean startup, HADI-циклдер, юнит-экономика.',
+  'Глава 5 · Свой бизнес': '5-тарау · Өз бизнесім', 'taraz-okna: продажи, реклама и 90% операционки на автомате.': 'taraz-okna: сату, жарнама және операциялық жұмыстың 90%-ы автоматты.',
+  'Глава 6 · TEKLA AI': '6-тарау · TEKLA AI', 'Портал ИИ': 'ЖИ порталы', 'С 2024 года CEO TEKLA AI. Из портала выходит цифровая команда.': '2024 жылдан бері TEKLA AI CEO-ы. Порталдан цифрлық команда шығады.',
+  'Глава 7 · Курс': '7-тарау · Курс', 'Пять уровней курса': 'Курстың бес деңгейі', 'Каждые ворота — модуль курса «Собери свою команду ИИ-агентов».': 'Әр қақпа — «Өз ЖИ-агенттер командаңды жина» курсының бір модулі.',
+  'Финал': 'Финал', 'Единорог': 'Бірмүйіз', 'Один человек и команда ИИ-агентов. Ваш путь начинается здесь.': 'Бір адам және ЖИ-агенттер командасы. Сіздің жолыңыз осы жерден басталады.',
+  '🎓 Назарбаев Университет': '🎓 Назарбаев Университеті', 'бакалавр экономики · 2019': 'экономика бакалавры · 2019',
+  '📜 Школа трекеров Astana Hub': '📜 Astana Hub трекерлер мектебі', 'сертификат · 2020': 'сертификат · 2020', 'продакт-менеджмент · 2020': 'продакт-менеджмент · 2020',
+  '🧭 Трекер Astana Hub': '🧭 Astana Hub трекері', '500+ трекшн-митингов': '500+ трекшн-кездесу', '90% операционки на автомате': 'операциялық жұмыстың 90%-ы автоматты',
+  'CEO · с 2024': 'CEO · 2024 жылдан',
+  // agents demo
+  '3 сегмента аудитории': 'аудиторияның 3 сегменті', '6 заголовков и 3 текста': '6 тақырып және 3 мәтін', '4 баннера': '4 баннер',
+  'кампания запущена, заявки в CRM': 'науқан іске қосылды, өтінімдер CRM-де', '4 минуты вместо 2 дней': '2 күннің орнына 4 минут',
+  '42 частых вопроса': '42 жиі қойылатын сұрақ', 'ответы в тоне бренда': 'бренд тонындағы жауаптар', 'карточки с ценами': 'бағалары бар карточкалар',
+  'бот в WhatsApp 24/7': 'WhatsApp-тағы бот 24/7', 'ответ клиенту за 30 секунд': 'клиентке 30 секундта жауап',
+  'данные из 3 таблиц': '3 кестеден деректер', 'выводы на 1 страницу': '1 беттік қорытынды', '5 понятных графиков': '5 түсінікті график',
+  'отчёт сам приходит в Telegram': 'есеп Telegram-ға өзі келеді', '0 часов ручной работы в неделю': 'аптасына 0 сағат қол жұмысы',
+};
+const EN = {
+  'TEKLA AI — Батырхан Сеитханов': 'TEKLA AI — Batyrkhan Seitkhanov',
+  'TEKLA AI. Резюме и портфолио Батырхана Сеитханова: ИИ-агенты, автоматизация, продукт. Курсы по ИИ-агентам.': 'TEKLA AI. Resume and portfolio of Batyrkhan Seitkhanov: AI agents, automation, product. Courses on AI agents.',
+  'Резюме': 'Resume', 'История': 'Story', 'ИИ-агенты': 'AI agents', 'Проекты': 'Projects', 'Курс': 'Course',
+  'Обсудить проект': 'Discuss a project',
+  'TEKLA AI · резюме основателя': "TEKLA AI · founder's resume",
+  'Батырхан': 'Batyrkhan', 'Сеитханов': 'Seitkhanov',
+  'CEO TEKLA AI · трекер стартапов Astana Hub · выпускник Назарбаев Университета.': 'CEO of TEKLA AI · Astana Hub startup tracker · Nazarbayev University graduate.',
+  'Смотреть резюме': 'View resume', 'Курс по ИИ-агентам': 'Course on AI agents',
+  'Портрет Батырхана из звёзд': 'Portrait of Batyrkhan made of stars',
+  'Проведите мышью по небу: звёзды соединяются, как агенты': 'Move your mouse across the sky: the stars connect like agents',
+  'трекшн-митингов со стартапами': 'traction meetings with startups',
+  'операционки автоматизировал в своём бизнесе': 'of operations automated in my own business',
+  'призовых места на конкурсах и хакатонах': 'prizes at competitions and hackathons',
+  'ментор TreeHacks, 2021': 'TreeHacks mentor, 2021',
+  'Батырхан Сеитханов': 'Batyrkhan Seitkhanov',
+  'CEO TEKLA AI · трекер стартапов': 'CEO of TEKLA AI · startup tracker',
+  'Город': 'City', 'Алматы': 'Almaty', 'Почта': 'Email',
+  'Нанять меня': 'Hire me', 'Коротко': 'In brief',
+  'Опыт': 'Experience', '2024 — сейчас': '2024 — present', '2020 — сейчас': '2020 — present',
+  'TEKLA AI · ИИ-агенты для бизнеса': 'TEKLA AI · AI agents for business',
+  'Основатель': 'Founder', 'taraz-okna · 90% операционки на автомате': 'taraz-okna · 90% of operations automated',
+  'Трекер': 'Tracker', 'Astana Hub · 500+ трекшн-митингов': 'Astana Hub · 500+ traction meetings',
+  'Образование': 'Education', 'Назарбаев Университет': 'Nazarbayev University', 'бакалавр экономики': 'BA in Economics',
+  'Product University · Школа трекеров Astana Hub': 'Product University · Astana Hub Trackers School',
+  'продакт-менеджмент, сертификация трекеров': 'product management, tracker certification',
+  'Достижения': 'Achievements', '🎓 Ментор TreeHacks · Stanford 2021': '🎓 TreeHacks mentor · Stanford 2021',
+  '🏆 YICGG 2019 · Джакарта': '🏆 YICGG 2019 · Jakarta',
+  'Навыки': 'Skills', 'ИИ-агенты и LLM': 'AI agents and LLMs', 'Чат-боты': 'Chatbots', 'Zero-code': 'Zero-code',
+  'Юнит-экономика': 'Unit economics', 'CustDev': 'CustDev', 'HADI-циклы': 'HADI cycles',
+  'Google и Facebook Ads': 'Google and Facebook Ads',
+  'Хочу на курс': 'Join the course', 'Собранные дипломы': 'Diplomas collected', 'пропустить ↓': 'skip ↓',
+  'Демо · ИИ-агенты': 'Demo · AI agents', 'Выберите задачу': 'Choose a task',
+  'рабочего времени можно автоматизировать': 'of working time can be automated',
+  '$4.4 трлн': '$4.4 trillion', 'в год может дать экономике генеративный ИИ': 'a year that generative AI could add to the economy',
+  'McKinsey, «The economic potential of generative AI», 2023': 'McKinsey, "The economic potential of generative AI", 2023',
+  'Задача:': 'Task:', '📣 Запустить рекламу': '📣 Launch ads', '💬 Отвечать клиентам': '💬 Answer clients', '📊 Отчёт за неделю': '📊 Weekly report',
+  'ИИ-аналитик': 'AI analyst', 'ИИ-копирайтер': 'AI copywriter', 'ИИ-дизайнер': 'AI designer', 'ИИ-программист': 'AI developer',
+  'пример работы, демо-симуляция': 'example run, demo simulation', 'Внедрить в мой бизнес': 'Bring it to my business', 'Научиться самому': 'Learn to do it myself',
+  'Инновации в деле': 'Innovation in action', 'Бизнесы и продукты, которые я запускал.': "Businesses and products I've launched.",
+  'Основатель · 2020': 'Founder · 2020',
+  'Пластиковые окна. Отдел продаж, реклама и 90% операционки на автоматизации.': 'Plastic windows. Sales team, advertising and 90% of operations automated.',
+  'Обложка платформы Larns': 'Larns platform cover', 'EdTech · основатель': 'EdTech · founder',
+  'P2P-платформа обучения: реальные кейсы, обмен опытом и геймификация для детей и взрослых.': 'A P2P learning platform: real cases, sharing experience and gamification for children and adults.',
+  'Офлайн': 'Offline', 'Комната, где можно разбить посуду и снять стресс. Офлайн-бизнес с онлайн-воронкой.': 'A room where you can smash dishes and relieve stress. An offline business with an online funnel.',
+  'Путь': 'Journey', 'Дипломы и сертификаты': 'Diplomas and certificates', 'Нажмите на документ, чтобы открыть его.': 'Click a document to open it.',
+  'Бакалавр экономики.': 'BA in Economics.', 'Диплом Назарбаев Университета': 'Nazarbayev University diploma',
+  'Школа трекеров Astana Hub': 'Astana Hub Trackers School',
+  'Lean startup, HADI-циклы, ценностное предложение, продуктовая стратегия.': 'Lean startup, HADI cycles, value proposition, product strategy.',
+  'Сертификат Astana Hub': 'Astana Hub certificate',
+  'Юнит-экономика, когортный анализ, LTV, Retention, Product/Market Fit, A/B-тесты, CustDev.': 'Unit economics, cohort analysis, LTV, retention, product/market fit, A/B tests, CustDev.',
+  'Сертификат Product University': 'Product University certificate',
+  'Трекер Astana Hub': 'Astana Hub tracker', '500+ трекшн-митингов со стартапами.': '500+ traction meetings with startups.',
+  'ИИ-агенты для бизнеса и собственный курс.': 'AI agents for business and my own course.',
+  'TEKLA AI · скоро курс': 'TEKLA AI · course coming soon', 'Соберите свою команду ИИ-агентов': 'Build your own team of AI agents',
+  'Курс об агентах и автоматизации для предпринимателей: без воды и «магии», только системы, которые экономят время и деньги.': 'A course on agents and automation for entrepreneurs: no fluff and no "magic", only systems that save time and money.',
+  'Хочу в список ожидания': 'Join the waitlist', 'Или внедрю агентов вам': "Or I'll set up agents for you",
+  'Алматы, Казахстан': 'Almaty, Kazakhstan', '© 2026 Батырхан Сеитханов': '© 2026 Batyrkhan Seitkhanov',
+  // story
+  '1 · Как думает ИИ-агент': '1 · How an AI agent thinks', '2 · Роли и промпты': '2 · Roles and prompts', '3 · Инструменты и API': '3 · Tools and APIs',
+  '4 · Оркестр агентов': '4 · An orchestra of agents', '5 · Агент приносит деньги': '5 · An agent that makes money',
+  'Глава 1 · Степь': 'Chapter 1 · The steppe', 'Мальчик из степи': 'A boy from the steppe', 'Юрта, звёзды и один вопрос: как всё устроено?': 'A yurt, the stars and one question: how does everything work?',
+  'Глава 2 · Университет': 'Chapter 2 · University', '2015–2019. Бакалавр экономики.': '2015–2019. BA in Economics.',
+  'Глава 3 · Курсы': 'Chapter 3 · Courses', 'Собираю дипломы': 'Collecting diplomas', 'Школа трекеров Astana Hub и Product University.': 'Astana Hub Trackers School and Product University.',
+  'Глава 4 · Astana Hub': 'Chapter 4 · Astana Hub', 'Трекер стартапов': 'Startup tracker',
+  '2020–2022. 500+ трекшн-митингов: Lean startup, HADI-циклы, юнит-экономика.': '2020–2022. 500+ traction meetings: lean startup, HADI cycles, unit economics.',
+  'Глава 5 · Свой бизнес': 'Chapter 5 · My own business', 'taraz-okna: продажи, реклама и 90% операционки на автомате.': 'taraz-okna: sales, advertising and 90% of operations automated.',
+  'Глава 6 · TEKLA AI': 'Chapter 6 · TEKLA AI', 'Портал ИИ': 'The AI portal', 'С 2024 года CEO TEKLA AI. Из портала выходит цифровая команда.': 'CEO of TEKLA AI since 2024. A digital team steps out of the portal.',
+  'Глава 7 · Курс': 'Chapter 7 · The course', 'Пять уровней курса': 'Five levels of the course', 'Каждые ворота — модуль курса «Собери свою команду ИИ-агентов».': 'Each gate is a module of the course "Build your own team of AI agents".',
+  'Финал': 'Finale', 'Единорог': 'The unicorn', 'Один человек и команда ИИ-агентов. Ваш путь начинается здесь.': 'One person and a team of AI agents. Your journey starts here.',
+  '🎓 Назарбаев Университет': '🎓 Nazarbayev University', 'бакалавр экономики · 2019': 'BA in Economics · 2019',
+  '📜 Школа трекеров Astana Hub': '📜 Astana Hub Trackers School', 'сертификат · 2020': 'certificate · 2020', 'продакт-менеджмент · 2020': 'product management · 2020',
+  '🧭 Трекер Astana Hub': '🧭 Astana Hub tracker', '500+ трекшн-митингов': '500+ traction meetings', '90% операционки на автомате': '90% of operations automated',
+  'CEO · с 2024': 'CEO · since 2024',
+  // agents demo
+  '3 сегмента аудитории': '3 audience segments', '6 заголовков и 3 текста': '6 headlines and 3 texts', '4 баннера': '4 banners',
+  'кампания запущена, заявки в CRM': 'campaign live, leads in the CRM', '4 минуты вместо 2 дней': '4 minutes instead of 2 days',
+  '42 частых вопроса': '42 frequent questions', 'ответы в тоне бренда': 'replies in the brand voice', 'карточки с ценами': 'price cards',
+  'бот в WhatsApp 24/7': 'WhatsApp bot 24/7', 'ответ клиенту за 30 секунд': 'a reply to the client in 30 seconds',
+  'данные из 3 таблиц': 'data from 3 spreadsheets', 'выводы на 1 страницу': 'conclusions on 1 page', '5 понятных графиков': '5 clear charts',
+  'отчёт сам приходит в Telegram': 'the report arrives in Telegram by itself', '0 часов ручной работы в неделю': '0 hours of manual work a week',
+};
+const DICT = {zh: ZH, kk: KK, en: EN}, LANGS = ['ru', 'kk', 'en', 'zh'];
+const TO_RU = {};   // any translation back to its Russian source
+for (const D of Object.values(DICT)) for (const [r, t] of Object.entries(D)) if (!(t in ZH)) TO_RU[t] = r;
 let LANG = (() => {
   const q = new URLSearchParams(location.search).get('lang');
-  if (q === 'zh' || q === 'ru') return q;
-  try { const s = localStorage.getItem('lang'); if (s === 'zh' || s === 'ru') return s; } catch (e) {}
-  return /^zh/i.test(navigator.language || '') ? 'zh' : 'ru';
+  if (LANGS.includes(q)) return q;
+  try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+  const b = (navigator.language || '').toLowerCase();
+  return b.startsWith('zh') ? 'zh' : b.startsWith('kk') ? 'kk' : b.startsWith('en') ? 'en' : 'ru';
 })();
-const tr = s => LANG === 'zh' ? (ZH[s] ?? s) : s;
+const tr = s => LANG === 'ru' ? s : (DICT[LANG][s] ?? s);
 function applyLang() {
-  const map = LANG === 'zh' ? ZH : RU, swap = s => { const k = s.trim(); return k && map[k] ? s.replace(k, () => map[k]) : s; };
+  const toLang = k => { const r = k in ZH ? k : TO_RU[k]; if (r == null) return null; return LANG === 'ru' ? r : (DICT[LANG][r] ?? r); };
+  const swap = s => { const k = s.trim(), v = k && toLang(k); return v != null && v !== k ? s.replace(k, () => v) : s; };
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 2 : 1});
   for (let n; (n = w.nextNode());) { const v = swap(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
   document.querySelectorAll('[alt],[aria-label]').forEach(el => ['alt', 'aria-label'].forEach(a => el.hasAttribute(a) && el.setAttribute(a, swap(el.getAttribute(a)))));
   document.title = swap(document.title);
   const md = document.querySelector('meta[name=description]'); md.content = swap(md.content);
-  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'ru';
-  document.querySelectorAll('#lang span').forEach(s => s.classList.toggle('on', s.dataset.l === LANG));
+  document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+  document.getElementById('langCur').textContent = {ru: 'RU', kk: 'KZ', en: 'EN', zh: '中文'}[LANG];
+  document.querySelectorAll('#langMenu button').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
 }
-document.getElementById('lang').onclick = () => {
-  LANG = LANG === 'zh' ? 'ru' : 'zh';
+const langBtn = document.getElementById('lang'), langMenu = document.getElementById('langMenu');
+const setMenu = open => { langMenu.classList.toggle('open', open); langBtn.setAttribute('aria-expanded', open); };
+langBtn.onclick = e => { e.stopPropagation(); setMenu(!langMenu.classList.contains('open')); };
+document.addEventListener('click', e => { if (!e.target.closest('.lw')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+langMenu.querySelectorAll('button').forEach(b => b.onclick = () => {
+  setMenu(false); if (b.dataset.l === LANG) return;
+  LANG = b.dataset.l;
   try { localStorage.setItem('lang', LANG); } catch (e) {}
   applyLang(); dispatchEvent(new Event('langchange'));
-};
+});
 
 /* nav background on scroll */
 const nav = document.getElementById('nav');
